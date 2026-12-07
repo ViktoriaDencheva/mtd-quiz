@@ -2,7 +2,7 @@ import { AppBar, Box, Button, Toolbar, Typography } from '@mui/material'
 import { Link as RouterLink } from 'react-router-dom'
 
 const NAV_LINKS = [
-  { label: 'Home', to: '/' },
+  { label: 'Home', to: '/home' },
   { label: 'Create Quiz', to: '/create' },
   { label: 'Leaderboard', to: '/leaderboard' },
   { label: 'Achievements', to: '/achievements' },
