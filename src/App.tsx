@@ -1,7 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout.tsx'
 import AchievementsPage from './pages/AchievementsPage.tsx'
-import CreateQuizPage from './pages/CreateQuizPage.tsx'
 import HomePage from './pages/HomePage.tsx'
 import LeaderboardPage from './pages/LeaderboardPage.tsx'
 import LoginPage from './pages/LoginPage.tsx'
@@ -25,7 +24,6 @@ export default function App() {
         <Route path="/avatar" element={<AvatarPage />} />
         <Route path="/leaderboard" element={<LeaderboardPage />} />
         <Route path="/achievements" element={<AchievementsPage />} />
-        <Route path="/create" element={<CreateQuizPage />} />
         <Route path="/quiz/:id" element={<QuizDetailsPage />} />
         <Route path="/question/:id" element={<QuestionPage />} />
         <Route path="/feedback/:id" element={<FeedbackPage />} />

@@ -3,7 +3,6 @@ import { Link as RouterLink } from 'react-router-dom'
 
 const NAV_LINKS = [
   { label: 'Home', to: '/home' },
-  { label: 'Create Quiz', to: '/create' },
   { label: 'Leaderboard', to: '/leaderboard' },
   { label: 'Achievements', to: '/achievements' },
 ]
