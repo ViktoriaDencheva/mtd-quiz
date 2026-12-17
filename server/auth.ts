@@ -1,7 +1,7 @@
 import bcrypt from 'bcrypt'
-import { Router } from 'express'
+import { Router, type RequestHandler } from 'express'
 import jwt from 'jsonwebtoken'
-import { MongoServerError } from 'mongodb'
+import { MongoServerError, ObjectId } from 'mongodb'
 import { getUsers } from './users.ts'
 
 interface FieldErrors {
@@ -12,12 +12,16 @@ interface FieldErrors {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-function createToken(userId: string): string {
+function getSecret(): string {
   const secret = process.env.JWT_SECRET
   if (!secret) {
     throw new Error('JWT_SECRET is missing')
   }
-  return jwt.sign({}, secret, { subject: userId, expiresIn: '7d' })
+  return secret
+}
+
+function createToken(userId: string): string {
+  return jwt.sign({}, getSecret(), { subject: userId, expiresIn: '7d' })
 }
 
 // The request body can contain anything, so only accept real strings
@@ -78,4 +82,44 @@ authRouter.post('/register', async (req, res) => {
     }
     throw err
   }
+})
+
+authRouter.post('/login', async (req, res) => {
+  const email = readText(req.body?.email).trim().toLowerCase()
+  const password = readText(req.body?.password)
+
+  const user = await getUsers().findOne({ email })
+  const passwordMatches = user !== null && (await bcrypt.compare(password, user.passwordHash))
+
+  // Same message for both cases, so nobody can find out which emails are registered
+  if (!passwordMatches) {
+    res.status(401).json({ message: 'Email or password is wrong. Please check both and try again.' })
+    return
+  }
+
+  const id = user._id.toString()
+  res.json({ token: createToken(id), user: { id, username: user.username, email: user.email } })
+})
+
+// Put this before every route that only logged-in users may use
+export const requireAuth: RequestHandler = (req, res, next) => {
+  const token = req.headers.authorization?.replace('Bearer ', '') ?? ''
+  try {
+    const payload = jwt.verify(token, getSecret())
+    res.locals.userId = payload.sub
+  } catch {
+    res.status(401).json({ message: 'Please log in again.' })
+    return
+  }
+  next()
+}
+
+// Returns the current user, e.g. after the page is reloaded
+authRouter.get('/me', requireAuth, async (_req, res) => {
+  const user = await getUsers().findOne({ _id: new ObjectId(String(res.locals.userId)) })
+  if (!user) {
+    res.status(401).json({ message: 'Please log in again.' })
+    return
+  }
+  res.json({ user: { id: user._id.toString(), username: user.username, email: user.email } })
 })
