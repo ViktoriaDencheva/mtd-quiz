@@ -3,8 +3,8 @@ import { validateEmail, validateLoginPassword, validateNewPassword, validateUser
 
 describe('validateUsername', () => {
   it('accepts letters, numbers and _', () => {
-    expect(validateUsername('viki_d')).toBeUndefined()
-    expect(validateUsername('Lisa2027')).toBeUndefined()
+    expect(validateUsername('quiz_fan')).toBeUndefined()
+    expect(validateUsername('player2027')).toBeUndefined()
   })
 
   it('asks for a username when the field is empty', () => {
@@ -14,7 +14,7 @@ describe('validateUsername', () => {
   it('rejects names that are too short, too long or contain spaces', () => {
     expect(validateUsername('vi')).toBe('Use 3–20 letters, numbers or _.')
     expect(validateUsername('a'.repeat(21))).toBe('Use 3–20 letters, numbers or _.')
-    expect(validateUsername('viki d')).toBe('Use 3–20 letters, numbers or _.')
+    expect(validateUsername('quiz fan')).toBe('Use 3–20 letters, numbers or _.')
   })
 })
 
@@ -24,7 +24,7 @@ describe('validateEmail', () => {
   })
 
   it('rejects an email without a domain ending', () => {
-    expect(validateEmail('viktoria@fh-ooe')).toBe('Enter a full email, e.g. name@fh-ooe.at')
+    expect(validateEmail('player@fh-ooe')).toBe('Enter a full email, e.g. name@fh-ooe.at')
   })
 
   it('asks for an email when the field is empty', () => {

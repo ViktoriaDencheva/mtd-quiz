@@ -20,7 +20,7 @@ describe('LoginPage', () => {
         .mockRejectedValue(new ApiError(401, 'Email or password is wrong. Please check both and try again.')),
     })
 
-    await logIn('viktoria@fh-ooe.at', 'wrongpass')
+    await logIn('player@fh-ooe.at', 'wrongpass')
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Email or password is wrong')
     expect(screen.getByLabelText('Password')).toHaveAttribute('aria-invalid', 'true')
@@ -31,9 +31,9 @@ describe('LoginPage', () => {
       login: vi.fn().mockResolvedValue(undefined),
     })
 
-    await logIn('viktoria@fh-ooe.at', 'password123')
+    await logIn('player@fh-ooe.at', 'password123')
 
-    expect(login).toHaveBeenCalledWith({ email: 'viktoria@fh-ooe.at', password: 'password123' })
+    expect(login).toHaveBeenCalledWith({ email: 'player@fh-ooe.at', password: 'password123' })
     expect(await screen.findByText('Home page')).toBeInTheDocument()
   })
 })

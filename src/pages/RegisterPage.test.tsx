@@ -30,7 +30,7 @@ describe('RegisterPage', () => {
     renderWithUser(<RegisterPage />, '/register')
     const user = userEvent.setup()
 
-    await user.type(screen.getByLabelText('Email'), 'viktoria@fh-ooe')
+    await user.type(screen.getByLabelText('Email'), 'player@fh-ooe')
     await user.tab()
     expect(screen.getByText('Enter a full email, e.g. name@fh-ooe.at')).toBeInTheDocument()
 
@@ -45,7 +45,7 @@ describe('RegisterPage', () => {
       ),
     })
 
-    await fillForm('viki', 'viktoria@fh-ooe.at', 'password123')
+    await fillForm('quiz', 'player@fh-ooe.at', 'password123')
 
     expect(await screen.findByText('This username is taken. Try another one.')).toBeInTheDocument()
     expect(screen.getByLabelText('Username')).toHaveAttribute('aria-invalid', 'true')
@@ -56,11 +56,11 @@ describe('RegisterPage', () => {
       register: vi.fn().mockResolvedValue(undefined),
     })
 
-    await fillForm('viki_d', 'viktoria@fh-ooe.at', 'password123')
+    await fillForm('quiz_fan', 'player@fh-ooe.at', 'password123')
 
     expect(register).toHaveBeenCalledWith({
-      username: 'viki_d',
-      email: 'viktoria@fh-ooe.at',
+      username: 'quiz_fan',
+      email: 'player@fh-ooe.at',
       password: 'password123',
     })
     expect(await screen.findByText('Avatar page')).toBeInTheDocument()

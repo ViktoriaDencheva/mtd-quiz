@@ -99,7 +99,7 @@ export default function RegisterPage() {
           error={errors.username}
           hint="3–20 characters, letters and numbers"
           autoComplete="username"
-          placeholder="e.g. viki_d"
+          placeholder="e.g. quiz_fan"
           inputRef={inputRefs.username}
         />
         <FormField
