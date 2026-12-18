@@ -22,3 +22,8 @@ export function validateNewPassword(value: string): string | undefined {
   if (new TextEncoder().encode(value).length > 72) return 'This password is too long. Use a shorter one.'
   return undefined
 }
+
+export function validateLoginPassword(value: string): string | undefined {
+  if (value === '') return 'Enter your password.'
+  return undefined
+}
