@@ -10,6 +10,8 @@ interface FieldErrors {
   password?: string
 }
 
+const USERNAME_PATTERN = /^[\p{L}\p{N}_]{3,20}$/u
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 function getSecret(): string {
@@ -31,8 +33,8 @@ function readText(value: unknown): string {
 
 function validateRegistration(username: string, email: string, password: string): FieldErrors {
   const errors: FieldErrors = {}
-  if (username.length < 3 || username.length > 20) {
-    errors.username = 'Use 3 to 20 characters.'
+  if (!USERNAME_PATTERN.test(username)) {
+    errors.username = 'Use 3–20 letters, numbers or _.'
   }
   if (!EMAIL_PATTERN.test(email)) {
     errors.email = 'Enter a full email, e.g. name@fh-ooe.at'
