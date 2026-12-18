@@ -13,6 +13,7 @@ export function renderWithUser(page: ReactNode, path: string, overrides: Partial
     login: vi.fn(),
     register: vi.fn(),
     logout: vi.fn(),
+    chooseAvatar: vi.fn(),
     ...overrides,
   }
 

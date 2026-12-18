@@ -15,7 +15,7 @@ describe('Navbar', () => {
 
   it('shows the username and logs the user out', async () => {
     const { logout } = renderWithUser(<Navbar />, '/', {
-      user: { id: '1', username: 'quiz_fan', email: 'player@fh-ooe.at' },
+      user: { id: '1', username: 'quiz_fan',email: 'player@fh-ooe.at', avatar: null },
     })
 
     expect(screen.getByText('quiz_fan')).toBeInTheDocument()
