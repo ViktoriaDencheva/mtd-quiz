@@ -1,9 +1,10 @@
 import { Alert, Button, CircularProgress, Link, Stack, Typography } from '@mui/material'
 import { useRef, useState, type FormEvent } from 'react'
 import { Link as RouterLink, useNavigate } from 'react-router-dom'
-import { ApiError, registerUser, type FieldErrors, type RegisterData } from '../api/auth.ts'
+import { ApiError, type FieldErrors, type RegisterData } from '../api/auth.ts'
 import AuthLayout from '../components/AuthLayout.tsx'
 import FormField from '../components/FormField.tsx'
+import { useUser } from '../context/useUser.ts'
 import { validateEmail, validateNewPassword, validateUsername } from '../utils/validation.ts'
 
 type Field = keyof RegisterData
@@ -18,6 +19,7 @@ const FIELDS: Field[] = ['username', 'email', 'password']
 
 export default function RegisterPage() {
   const navigate = useNavigate()
+  const { register } = useUser()
   const [values, setValues] = useState<RegisterData>({ username: '', email: '', password: '' })
   const [errors, setErrors] = useState<FieldErrors>({})
   const [formError, setFormError] = useState<string | null>(null)
@@ -60,8 +62,7 @@ export default function RegisterPage() {
 
     setIsSubmitting(true)
     try {
-      await registerUser(values)
-      // Saving the logged-in user comes in the next step (UserContext)
+      await register(values)
       navigate('/avatar')
     } catch (error) {
       if (error instanceof ApiError && Object.keys(error.fieldErrors).length > 0) {

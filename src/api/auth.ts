@@ -62,3 +62,25 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
 export function registerUser(data: RegisterData): Promise<AuthResponse> {
   return postJson<AuthResponse>('/api/auth/register', data)
 }
+
+
+export interface LoginData {
+  email: string
+  password: string
+}
+
+export function loginUser(data: LoginData): Promise<AuthResponse> {
+  return postJson<AuthResponse>('/api/auth/login', data)
+}
+
+// Asks the server who belongs to a saved token (used after a page reload)
+export async function fetchCurrentUser(token: string): Promise<User> {
+  const response = await fetch('/api/auth/me', {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+  if (!response.ok) {
+    throw new ApiError(response.status, 'Please log in again.')
+  }
+  const data = (await response.json()) as { user: User }
+  return data.user
+}

@@ -1,5 +1,6 @@
 import { AppBar, Box, Button, Toolbar, Typography } from '@mui/material'
-import { Link as RouterLink } from 'react-router-dom'
+import { Link as RouterLink, useNavigate } from 'react-router-dom'
+import { useUser } from '../context/useUser.ts'
 
 const NAV_LINKS = [
   { label: 'Home', to: '/home' },
@@ -8,6 +9,14 @@ const NAV_LINKS = [
 ]
 
 export default function Navbar() {
+  const { user, logout } = useUser()
+  const navigate = useNavigate()
+
+  function handleLogout() {
+    logout()
+    navigate('/')
+  }
+
   return (
     <AppBar position="static">
       <Toolbar sx={{ gap: 2, flexWrap: 'wrap' }}>
@@ -21,16 +30,26 @@ export default function Navbar() {
         </Typography>
 
         <Box sx={{ display: 'flex', gap: 1, flexGrow: 1, flexWrap: 'wrap' }}>
-          {NAV_LINKS.map((link) => (
+          {user &&
+            NAV_LINKS.map((link) => (
             <Button key={link.to} component={RouterLink} to={link.to} color="inherit">
               {link.label}
             </Button>
           ))}
         </Box>
 
-        <Button component={RouterLink} to="/login" color="inherit" variant="outlined">
-          Login
-        </Button>
+        {user ? (
+          <>
+            <Typography>{user.username}</Typography>
+            <Button onClick={handleLogout} color="inherit" variant="outlined">
+              Log out
+            </Button>
+          </>
+        ) : (
+          <Button component={RouterLink} to="/login" color="inherit" variant="outlined">
+            Log in
+          </Button>
+        )}
       </Toolbar>
     </AppBar>
   )
