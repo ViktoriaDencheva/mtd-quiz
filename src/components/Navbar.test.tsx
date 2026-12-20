@@ -14,7 +14,7 @@ describe('Navbar', () => {
 
   it('opens the account menu and logs the user out', async () => {
     const { logout } = renderWithUser(<Navbar />, '/', {
-      user: { id: '1', username: 'quiz_fan',email: 'player@fh-ooe.at', avatar: null },
+      user: { id: '1', username: 'quiz_fan',email: 'player@fh-ooe.at', avatar: 'peace' },
     })
 
     expect(screen.getByRole('link', { name: 'Leaderboard' })).toBeInTheDocument()
@@ -23,6 +23,6 @@ describe('Navbar', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Log out' }))
     expect(logout).toHaveBeenCalled()
-    
+
   })
 })
