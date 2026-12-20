@@ -25,6 +25,7 @@ export const theme = createTheme({
   components: {
     MuiContainer: {
       styleOverrides: {
+        root: { paddingLeft: 24, paddingRight: 24 },
         maxWidthLg: { '@media (min-width: 1200px)': { maxWidth: 1488 } },
       },
     },
