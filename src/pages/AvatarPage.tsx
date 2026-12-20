@@ -47,7 +47,7 @@ export default function AvatarPage() {
         >
           Choose your avatar.
         </Typography>
-        <Typography id="avatar-hint" color="text.secondary" sx={{ maxWidth: 520 }}>
+        <Typography id="avatar-hint" sx={{ color: 'text.secondary', maxWidth: 520 }}>
           It is shown next to your name on the leaderboard. You can change it later.
         </Typography>
 

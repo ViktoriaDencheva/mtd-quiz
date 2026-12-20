@@ -23,6 +23,11 @@ export const theme = createTheme({
     caption: { fontSize: '0.75rem', fontWeight: 500, lineHeight: 1.3 },
   },
   components: {
+    MuiContainer: {
+      styleOverrides: {
+        maxWidthLg: { '@media (min-width: 1200px)': { maxWidth: 1488 } },
+      },
+    },
     MuiButton: {
       defaultProps: { disableElevation: true },
       styleOverrides: {
