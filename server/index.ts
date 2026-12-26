@@ -2,6 +2,7 @@ import 'dotenv/config'
 import express from 'express'
 import { authRouter } from './auth.ts'
 import { connectDb, getDb } from './db.ts'
+import { createQuizIndexes, quizzesRouter } from './quizzes.ts'
 import { createUserIndexes } from './users.ts'
 
 const PORT = Number(process.env.PORT ?? 3000)
@@ -22,7 +23,7 @@ const app = express()
 app.use(express.json())
 
 app.use('/api/auth', authRouter)
-
+app.use('/api/quizzes', quizzesRouter)
 // Simple test route: checks that the server and the database work
 app.get('/api/health', async (_req, res) => {
   await getDb().command({ ping: 1 })
@@ -32,6 +33,7 @@ app.get('/api/health', async (_req, res) => {
 try {
   await connectDb(MONGODB_URI, DB_NAME)
   await createUserIndexes()
+  await createQuizIndexes()
   console.log(`Connected to MongoDB database "${DB_NAME}"`)
 } catch (err) {
   console.error('Could not connect to MongoDB – check MONGODB_URI in .env and Network Access in Atlas')
