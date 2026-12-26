@@ -1,4 +1,5 @@
 import { createContext } from 'react'
+import type { AvatarId } from '../data/avatars.ts'
 import type { LoginData, RegisterData, User } from '../api/auth.ts'
 
 export interface UserContextValue {
@@ -7,6 +8,7 @@ export interface UserContextValue {
   login: (data: LoginData) => Promise<void>
   register: (data: RegisterData) => Promise<void>
   logout: () => void
+  chooseAvatar: (avatar: AvatarId) => Promise<void>
 }
 
 export const UserContext = createContext<UserContextValue | null>(null)

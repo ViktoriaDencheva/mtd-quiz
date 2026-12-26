@@ -14,7 +14,7 @@ describe('WelcomePage', () => {
 
   it('sends logged-in users straight to the home page', () => {
     renderWithUser(<WelcomePage />, '/', {
-      user: { id: '1', username: 'quiz_fan', email: 'player@fh-ooe.at' },
+      user: { id: '1', username: 'quiz_fan', email: 'player@fh-ooe.at', avatar: null },
     })
 
     expect(screen.getByText('Home page')).toBeInTheDocument()

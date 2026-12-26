@@ -2,7 +2,7 @@ import bcrypt from 'bcrypt'
 import { Router, type RequestHandler } from 'express'
 import jwt from 'jsonwebtoken'
 import { MongoServerError, ObjectId } from 'mongodb'
-import { getUsers } from './users.ts'
+import { getUsers, isAvatarId, toPublicUser } from './users.ts'
 
 interface FieldErrors {
   username?: string
@@ -71,7 +71,7 @@ authRouter.post('/register', async (req, res) => {
       createdAt: new Date(),
     })
     const id = result.insertedId.toString()
-    res.status(201).json({ token: createToken(id), user: { id, username, email } })
+    res.status(201).json({ token: createToken(id), user: { id, username, email, avatar: null } })
   } catch (err) {
     // 11000 = a unique index already contains this value
     if (err instanceof MongoServerError && err.code === 11000) {
@@ -99,8 +99,7 @@ authRouter.post('/login', async (req, res) => {
     return
   }
 
-  const id = user._id.toString()
-  res.json({ token: createToken(id), user: { id, username: user.username, email: user.email } })
+  res.json({ token: createToken(user._id.toString()), user: toPublicUser(user) })
 })
 
 // Put this before every route that only logged-in users may use
@@ -123,5 +122,26 @@ authRouter.get('/me', requireAuth, async (_req, res) => {
     res.status(401).json({ message: 'Please log in again.' })
     return
   }
-  res.json({ user: { id: user._id.toString(), username: user.username, email: user.email } })
+  res.json({ user: toPublicUser(user) })
+})
+
+
+// Saves the avatar the user picked on the Avatar page
+authRouter.patch('/me/avatar', requireAuth, async (req, res) => {
+  const avatar = readText(req.body?.avatar)
+  if (!isAvatarId(avatar)) {
+    res.status(400).json({ message: 'Please choose one of the avatars.' })
+    return
+  }
+
+  const user = await getUsers().findOneAndUpdate(
+    { _id: new ObjectId(String(res.locals.userId)) },
+    { $set: { avatar } },
+    { returnDocument: 'after' },
+  )
+  if (!user) {
+    res.status(401).json({ message: 'Please log in again.' })
+    return
+  }
+  res.json({ user: toPublicUser(user) })
 })

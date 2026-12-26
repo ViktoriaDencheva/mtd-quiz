@@ -1,7 +1,10 @@
+import type { AvatarId } from '../data/avatars.ts'
+
 export interface User {
   id: string
   username: string
   email: string
+  avatar: AvatarId | null
 }
 
 export interface AuthResponse {
@@ -80,6 +83,24 @@ export async function fetchCurrentUser(token: string): Promise<User> {
   })
   if (!response.ok) {
     throw new ApiError(response.status, 'Please log in again.')
+  }
+  const data = (await response.json()) as { user: User }
+  return data.user
+}
+
+export async function saveAvatar(token: string, avatar: AvatarId): Promise<User> {
+  let response: Response
+  try {
+    response = await fetch('/api/auth/me/avatar', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ avatar }),
+    })
+  } catch {
+    throw new ApiError(0, 'We can’t reach the server. Check your connection and try again.')
+  }
+  if (!response.ok) {
+    throw new ApiError(response.status, 'Your avatar could not be saved. Please try again.')
   }
   const data = (await response.json()) as { user: User }
   return data.user
