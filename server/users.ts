@@ -1,5 +1,13 @@
-import type { Collection } from 'mongodb'
+import type { Collection, WithId } from 'mongodb'
 import { getDb } from './db.ts'
+
+// The avatars a user can pick on the Avatar page (same ids as in src/data/avatars.ts)
+export const AVATARS = ['beats', 'cozy', 'peace', 'varsity', 'chill', 'curls'] as const
+export type AvatarId = (typeof AVATARS)[number]
+
+export function isAvatarId(value: string): value is AvatarId {
+  return (AVATARS as readonly string[]).includes(value)
+}
 
 // How a user is stored in MongoDB
 export interface User {
@@ -7,6 +15,16 @@ export interface User {
   email: string
   passwordHash: string
   createdAt: Date
+  avatar?: AvatarId
+}
+
+export function toPublicUser(user: WithId<User>) {
+  return {
+    id: user._id.toString(),
+    username: user.username,
+    email: user.email,
+    avatar: user.avatar ?? null,
+  }
 }
 
 export function getUsers(): Collection<User> {

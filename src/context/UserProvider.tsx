@@ -3,11 +3,13 @@ import {
   fetchCurrentUser,
   loginUser,
   registerUser,
+  saveAvatar,
   type AuthResponse,
   type LoginData,
   type RegisterData,
   type User,
 } from '../api/auth.ts'
+import type { AvatarId } from '../data/avatars.ts'
 import { UserContext } from './UserContext.ts'
 
 const TOKEN_KEY = 'mtd-quiz-token'
@@ -40,6 +42,9 @@ export default function UserProvider({ children }: { children: ReactNode }) {
     logout: () => {
       localStorage.removeItem(TOKEN_KEY)
       setUser(null)
+    },
+    chooseAvatar: async (avatar: AvatarId) => {
+      setUser(await saveAvatar(localStorage.getItem(TOKEN_KEY) ?? '', avatar))
     },
   }
 
