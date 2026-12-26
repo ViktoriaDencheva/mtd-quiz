@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "seed": "tsx server/seed.ts"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
