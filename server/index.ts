@@ -24,7 +24,7 @@ app.use(express.json())
 
 app.use('/api/auth', authRouter)
 app.use('/api/quizzes', quizzesRouter)
-// Simple test route: checks that the server and the database work
+
 app.get('/api/health', async (_req, res) => {
   await getDb().command({ ping: 1 })
   res.json({ status: 'ok', database: DB_NAME })
